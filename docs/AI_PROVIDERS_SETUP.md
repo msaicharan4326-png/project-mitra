@@ -56,4 +56,4 @@ Run a local LLM on your laptop/PC on the same Wi-Fi network as your phone:
 2. Set **Endpoint URL** in Mitra to `http://<YOUR_PC_IP>:1234/v1`.
 3. Set **Model ID** to the exact model identifier shown in LM Studio.
 
-> **Security Note:** Cloud providers strictly reject non-HTTPS URLs inside `AiProviderClient`. Only the **Local Model (Ollama / LM Studio)** option allows plain HTTP so you can connect to your own Wi-Fi LAN server.
+> **Security Note (v1.0.1):** Strict HTTPS is enforced globally in `network_security_config.xml` and `AiProviderClient.kt`. Plain HTTP is allowed **only** for loopback/emulator addresses (`localhost`, `127.0.0.1`, `10.0.2.2`). For a remote Ollama / LM Studio server on your PC, put it behind HTTPS (for example via Tailscale Serve or Caddy with local TLS).

@@ -1,6 +1,7 @@
 *.iml
 .gradle/
 /local.properties
+/keystore.properties
 /.idea/
 .DS_Store
 /build/
@@ -10,6 +11,7 @@ app/build/
 .cxx/
 *.keystore
 *.jks
+*.p12
 *.apk
 *.aab
 *.log

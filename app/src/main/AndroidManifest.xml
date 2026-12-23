@@ -2,32 +2,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Microphone for voice commands when user explicitly turns Mitra ON -->
+    <!-- Microphone: activated ONLY on explicit user tap (in-app ON button or Quick Settings tile) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- Foreground service (microphone type required on Android 14/15+) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
 
-    <!-- Persistent listening notification on Android 13+ -->
+    <!-- Persistent listening notification with immediate STOP action (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Optional: only used when user configures a cloud or LAN AI model -->
+    <!-- Network: used ONLY when the user explicitly configures an AI provider (strict HTTPS) -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Optional: set alarms & timers via system clock -->
+    <!-- Alarm/Timer delegation to system Clock app (opens Clock UI for user visibility) -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
-    <!-- Optional: modify screen brightness (granted via special app access) -->
-    <uses-permission
-        android:name="android.permission.WRITE_SETTINGS"
-        tools:ignore="ProtectedPermissions" />
-
-    <!-- Optional: wake lock only while processing an active command -->
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-
-    <!-- Privacy-first package visibility: only launchable user apps & speech recognition -->
+    <!-- Minimal package visibility: only launchable apps, speech recognition, TTS, and browser links -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -68,8 +59,8 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Only STOP is exposed via exported intent filter so external apps can never start the mic -->
             <intent-filter>
-                <action android:name="com.mitra.assistant.ACTION_START_MITRA" />
                 <action android:name="com.mitra.assistant.ACTION_STOP_MITRA" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -78,14 +69,14 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- Persistent microphone foreground service with explicit STOP action -->
+        <!-- Non-exported microphone foreground service with persistent STOP notification -->
         <service
             android:name=".voice.MitraForegroundService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
-        <!-- Explicit user-enabled Accessibility Service for permitted screen control -->
+        <!-- Explicit user-enabled Accessibility Service for permitted on-command screen control -->
         <service
             android:name=".accessibility.MitraAccessibilityService"
             android:enabled="true"
@@ -100,7 +91,7 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- Quick Settings Tile for one-tap ON/OFF control -->
+        <!-- Quick Settings Tile for explicit one-tap ON/OFF toggle from the system shade -->
         <service
             android:name=".shortcuts.MitraTileService"
             android:exported="true"

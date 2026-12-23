@@ -156,9 +156,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleShortcutIntent(intent: Intent?) {
-        when (intent?.action) {
-            ACTION_START_MITRA -> ensureMicAndStart()
-            ACTION_STOP_MITRA -> MitraForegroundService.stop(this)
+        // Security invariant: never auto-start the microphone from an external Intent.
+        // Only explicit user taps inside Mitra or the system Quick Settings tile start listening.
+        if (intent?.action == ACTION_STOP_MITRA) {
+            MitraForegroundService.stop(this)
         }
     }
 
@@ -184,7 +185,6 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        const val ACTION_START_MITRA = "com.mitra.assistant.ACTION_START_MITRA"
         const val ACTION_STOP_MITRA = "com.mitra.assistant.ACTION_STOP_MITRA"
     }
 }

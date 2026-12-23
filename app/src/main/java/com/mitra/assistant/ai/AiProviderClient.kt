@@ -68,8 +68,16 @@ class AiProviderClient(
                 )
             }
 
-            if (provider != AiProviderType.OLLAMA_LOCAL && !trimmedEndpoint.startsWith("https://")) {
-                throw SecurityException("Cloud AI providers must use HTTPS endpoints.")
+            val isLoopbackHttp = trimmedEndpoint.startsWith("http://localhost") ||
+                trimmedEndpoint.startsWith("http://127.0.0.1") ||
+                trimmedEndpoint.startsWith("http://10.0.2.2")
+
+            if (!trimmedEndpoint.startsWith("https://") &&
+                !(provider == AiProviderType.OLLAMA_LOCAL && isLoopbackHttp)
+            ) {
+                throw SecurityException(
+                    "For security, all remote AI endpoints must use HTTPS (plain HTTP is allowed only for localhost/127.0.0.1/10.0.2.2)."
+                )
             }
 
             val request = when (provider) {

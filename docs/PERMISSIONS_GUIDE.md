@@ -28,10 +28,9 @@ Every permission has a clear, specific purpose:
      - Tap **Allow restricted settings** and verify with your fingerprint/PIN.
      - Return to **Accessibility → Mitra Screen Control** and toggle it **ON**.
 
-## 4. Modify System Settings (`WRITE_SETTINGS`) — Optional
+## 4. Screen Brightness (No Special Permission Needed)
 
-- **Why:** Needed only if you want voice commands to adjust screen brightness (`"Decrease brightness"` / `"Brightness తగ్గించు"`).
-- **How to enable:** Tap **Open Settings** under Step 4 → toggle **Allow modify system settings** ON.
+- **Privacy upgrade in v1.0.1:** Project Mitra **does not** request the privileged `WRITE_SETTINGS` permission. When you ask to change brightness, Mitra opens Android's native **Display Settings** screen so you can adjust the slider directly.
 
 ## 5. Battery Optimization Exemption — Optional
 

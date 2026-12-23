@@ -221,45 +221,25 @@ class ActionExecutor(private val context: Context) {
         )
     }
 
-    private fun adjustBrightness(direction: Direction, delta: Int, isTelugu: Boolean): ActionExecutionResult {
-        if (!Settings.System.canWrite(appContext)) {
-            return ActionExecutionResult(
-                success = false,
-                spokenMessage = if (isTelugu) {
-                    "బ్రైట్‌నెస్ మార్చడానికి Modify System Settings అనుమతి అవసరం."
-                } else {
-                    "Please grant Modify System Settings permission to adjust brightness."
-                },
-                uiSummary = "Needs WRITE_SETTINGS permission",
-                needsPermission = "WRITE_SETTINGS"
-            )
-        }
+    private fun adjustBrightness(direction: Direction, @Suppress("UNUSED_PARAMETER") delta: Int, isTelugu: Boolean): ActionExecutionResult {
+        // Security hardening: Mitra does NOT request privileged WRITE_SETTINGS permission.
+        // Instead, open Android's native Display Settings so the user adjusts brightness directly.
         return runCatching {
-            val cr = appContext.contentResolver
-            Settings.System.putInt(
-                cr,
-                Settings.System.SCREEN_BRIGHTNESS_MODE,
-                Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL
-            )
-            val current = Settings.System.getInt(cr, Settings.System.SCREEN_BRIGHTNESS, 128)
-            val next = if (direction == Direction.UP) {
-                (current + delta).coerceIn(10, 255)
-            } else {
-                (current - delta).coerceIn(10, 255)
-            }
-            Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS, next)
-            val pct = (next * 100) / 255
+            val intent = Intent(Settings.ACTION_DISPLAY_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            appContext.startActivity(intent)
+            val actionHint = if (direction == Direction.UP) "increase" else "decrease"
             ActionExecutionResult(
-                true,
-                if (direction == Direction.UP) {
-                    if (isTelugu) "బ్రైట్‌నెస్ $pct శాతం పెంచాను." else "Brightness up to $pct%."
+                success = true,
+                spokenMessage = if (isTelugu) {
+                    "సురక్షిత మోడ్‌లో WRITE_SETTINGS అనుమతి లేదు. Display Settings ఓపెన్ చేస్తున్నాను — దయచేసి బ్రైట్‌నెస్ మార్చండి."
                 } else {
-                    if (isTelugu) "బ్రైట్‌నెస్ $pct శాతం తగ్గించాను." else "Brightness down to $pct%."
+                    "Opening Display Settings so you can $actionHint brightness directly."
                 },
-                "Brightness: $pct%"
+                uiSummary = "Opened Display Settings (least-privilege)"
             )
         }.getOrElse {
-            ActionExecutionResult(false, "Could not adjust brightness: ${it.message}", "Brightness error")
+            ActionExecutionResult(false, "Could not open Display Settings.", "Brightness error")
         }
     }
 

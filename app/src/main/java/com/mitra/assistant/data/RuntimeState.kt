@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.PowerManager
-import android.provider.Settings
 import android.speech.SpeechRecognizer
 import androidx.core.content.ContextCompat
 import com.mitra.assistant.accessibility.MitraAccessibilityService
@@ -74,7 +73,6 @@ object RuntimeState {
         }
 
         val accessibility = MitraAccessibilityService.isEnabled(appContext)
-        val writeSettings = Settings.System.canWrite(appContext)
         val pm = appContext.getSystemService(Context.POWER_SERVICE) as? PowerManager
         val batteryIgnored = pm?.isIgnoringBatteryOptimizations(appContext.packageName) ?: false
         val onDeviceRecognizer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -90,7 +88,6 @@ object RuntimeState {
                     microphoneGranted = mic,
                     notificationsGranted = notif,
                     accessibilityEnabled = accessibility,
-                    writeSettingsGranted = writeSettings,
                     batteryOptimizationIgnored = batteryIgnored,
                     onDeviceRecognizerAvailable = onDeviceRecognizer
                 )

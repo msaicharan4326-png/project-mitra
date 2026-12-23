@@ -3,11 +3,11 @@
     <shortcut
         android:enabled="true"
         android:icon="@drawable/ic_mitra_notification"
-        android:shortcutId="start_mitra"
+        android:shortcutId="open_mitra"
         android:shortcutLongLabel="@string/shortcut_start_long"
         android:shortcutShortLabel="@string/shortcut_start_short">
         <intent
-            android:action="com.mitra.assistant.ACTION_START_MITRA"
+            android:action="android.intent.action.MAIN"
             android:targetClass="com.mitra.assistant.MainActivity"
             android:targetPackage="com.mitra.assistant" />
     </shortcut>

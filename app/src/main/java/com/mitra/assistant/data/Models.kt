@@ -68,8 +68,8 @@ enum class AiProviderType(
         displayName = "Local Model (Ollama / LM Studio)",
         requiresApiKey = false,
         defaultModel = "llama3.2",
-        defaultEndpoint = "http://192.168.1.100:11434/v1",
-        description = "OpenAI-compatible local server on your Wi-Fi or PC. Private and free."
+        defaultEndpoint = "http://127.0.0.1:11434/v1",
+        description = "OpenAI-compatible server via HTTPS (or plain HTTP only on localhost/127.0.0.1/10.0.2.2)."
     );
 
     companion object {
@@ -195,7 +195,6 @@ data class PermissionSnapshot(
     val microphoneGranted: Boolean = false,
     val notificationsGranted: Boolean = true,
     val accessibilityEnabled: Boolean = false,
-    val writeSettingsGranted: Boolean = false,
     val batteryOptimizationIgnored: Boolean = false,
     val onDeviceRecognizerAvailable: Boolean = false
 )

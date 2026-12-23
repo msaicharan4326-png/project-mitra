@@ -1,7 +1,6 @@
 package com.mitra.assistant.ui.screens
 
 import android.content.Intent
-import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -121,21 +120,7 @@ fun PermissionsScreen(
         )
 
         PermissionStepCard(
-            step = "4. Modify System Settings (Optional)",
-            description = "Needed only if you want voice commands to increase or decrease screen brightness.",
-            granted = perms.writeSettingsGranted,
-            actionLabel = if (perms.writeSettingsGranted) "Enabled" else "Open Settings",
-            onAction = {
-                val intent = Intent(
-                    Settings.ACTION_MANAGE_WRITE_SETTINGS,
-                    Uri.parse("package:${context.packageName}")
-                )
-                context.startActivity(intent)
-            }
-        )
-
-        PermissionStepCard(
-            step = "5. Background Battery Reliability (Optional)",
+            step = "4. Background Battery Reliability (Optional)",
             description = "Prevents Android from pausing the foreground listening service while Mitra is turned ON.",
             granted = perms.batteryOptimizationIgnored,
             actionLabel = if (perms.batteryOptimizationIgnored) "Unrestricted" else "Battery Settings",
@@ -143,6 +128,30 @@ fun PermissionsScreen(
                 context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
             }
         )
+
+        // Security note about removed permissions
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(14.dp))
+                .background(MitraColors.Surface)
+                .border(1.dp, MitraColors.Success.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                .padding(14.dp)
+        ) {
+            Text(
+                text = "Least-Privilege Security Hardening",
+                color = MitraColors.Success,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "Mitra does NOT request WRITE_SETTINGS, WAKE_LOCK, ACCESS_NETWORK_STATE, Contacts, SMS, Call Log, Storage, or Location permissions. Brightness commands safely open Android Display Settings instead.",
+                color = MitraColors.TextSecondary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp
+            )
+        }
 
         // Diagnostics Card
         Column(
