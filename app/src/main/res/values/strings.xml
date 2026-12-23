@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Project Mitra</string>
+    <string name="tile_label">Mitra AI</string>
+    <string name="accessibility_service_label">Mitra Screen Control</string>
+    <string name="accessibility_service_description">Allows Project Mitra to perform permitted actions you ask for by voice: scrolling, tapping visible UI elements, navigating back, entering text, and taking system screenshots. Mitra never bypasses passwords, payments, secure screens, or Android security restrictions, and asks for your confirmation before sensitive actions.</string>
+
+    <string name="shortcut_start_short">Start Mitra</string>
+    <string name="shortcut_start_long">Start Project Mitra Listening</string>
+    <string name="shortcut_stop_short">Stop Mitra</string>
+    <string name="shortcut_stop_long">Emergency Stop Project Mitra</string>
+
+    <string name="notification_channel_name">Mitra Active Listening</string>
+    <string name="notification_channel_description">Persistent indicator shown whenever Project Mitra has microphone access enabled.</string>
+    <string name="notification_title_listening">Mitra is listening (Hey Mitra)</string>
+    <string name="notification_title_command">Mitra is listening for command…</string>
+    <string name="notification_title_processing">Mitra is processing…</string>
+    <string name="notification_title_speaking">Mitra is speaking…</string>
+    <string name="notification_title_paused">Mitra paused</string>
+    <string name="notification_action_stop">STOP</string>
+</resources>
